@@ -31,6 +31,22 @@ export function pickSeeded<T>(items: T[], seedStr: string): T {
   return items[hashString(seedStr) % items.length]
 }
 
+/** Days since 2024-01-01, noon-anchored so DST can never shift it. */
+export function dayIndexOf(date: string): number {
+  const ms = new Date(date + 'T12:00:00').getTime() - new Date('2024-01-01T12:00:00').getTime()
+  return Math.round(ms / 86_400_000)
+}
+
+/**
+ * No-repeat rotation: walks a seeded shuffle of `items` one step per
+ * `cycleIndex`, so nothing repeats until the whole list has been used.
+ * Deterministic for every device — same seed, same order.
+ */
+export function rotateSeeded<T>(items: T[], cycleIndex: number, seedStr: string): T {
+  const order = shuffleSeeded(items, seededRng(seedStr))
+  return order[((cycleIndex % order.length) + order.length) % order.length]
+}
+
 export function shuffleSeeded<T>(items: T[], rng: () => number): T[] {
   const arr = [...items]
   for (let i = arr.length - 1; i > 0; i--) {

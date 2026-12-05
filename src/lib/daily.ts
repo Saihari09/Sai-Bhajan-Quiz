@@ -1,6 +1,13 @@
 import type { Bhajan } from '../types/bhajan'
 import { loadBhajans, loadSchedule } from './schedule'
-import { hashString, pickSeeded } from './seeded'
+import { dayIndexOf, hashString, pickSeeded, rotateSeeded } from './seeded'
+
+/**
+ * Dates before this keep the original hash-based picks, so every past
+ * day in the archive stays exactly what players saw. From this date on,
+ * daily picks rotate through a seeded shuffle with no repeats.
+ */
+export const ROTATION_CUTOVER = '2026-12-06'
 
 export type GameId =
   | 'heardle' | 'wordsearch' | 'antakshari' | 'lyrictrail'
@@ -110,9 +117,21 @@ async function selectBhajan(date: string, family: WeekdayFamily): Promise<Bhajan
     if (scheduled) return scheduled
   }
 
-  const pool = bhajans.filter((b) => family.tags.includes(b.deity))
+  // Subrahmanya joined Tuesday's family at the cutover; older archive
+  // days must keep the exact pool players saw (the hash pick depends on
+  // pool size, so even an addition would rewrite past days).
+  const tags =
+    date < ROTATION_CUTOVER ? family.tags.filter((t) => t !== 'subrahmanya') : family.tags
+  const pool = bhajans.filter((b) => tags.includes(b.deity))
   const source = pool.length > 0 ? pool : bhajans
-  return source[hashString(date + ':bhajan') % source.length]
+  if (date < ROTATION_CUTOVER) {
+    return source[hashString(date + ':bhajan') % source.length]
+  }
+  // One step per week for this weekday's pool: a pool of n bhajans never
+  // repeats one until all n have had their day (the old hash repeated
+  // some back-to-back weeks).
+  const weekIndex = Math.floor(dayIndexOf(date) / 7)
+  return rotateSeeded(source, weekIndex, 'rot:bhajan:' + family.tags.join(','))
 }
 
 export async function getDailyBundle(date: string): Promise<DailyBundle> {
@@ -147,7 +166,10 @@ export async function getDailyBundle(date: string): Promise<DailyBundle> {
     family,
     bhajan,
     games,
-    quote: pickSeeded(quotes, date + ':quote'),
+    quote:
+      date < ROTATION_CUTOVER
+        ? pickSeeded(quotes, date + ':quote')
+        : rotateSeeded(quotes, dayIndexOf(date), 'rot:quote'),
     nameBank,
     festival,
   }

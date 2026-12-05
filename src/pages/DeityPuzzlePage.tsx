@@ -5,7 +5,8 @@ import { useProgressStore } from '../store/progressStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { useToastStore } from '../store/toastStore'
 import { DEITY_OPTIONS, type Bhajan, type DeityOption } from '../types/bhajan'
-import { hashString, seededRng, shuffleSeeded, pickSeeded } from '../lib/seeded'
+import { dayIndexOf, hashString, rotateSeeded, seededRng, shuffleSeeded, pickSeeded } from '../lib/seeded'
+import { ROTATION_CUTOVER } from '../lib/daily'
 import { NextGameBar } from '../components/v2/NextGameBar'
 import { useGameTimer } from '../hooks/useGameTimer'
 import { formatSeconds } from '../lib/dateUtils'
@@ -56,7 +57,11 @@ function DeityPuzzleGame({ bhajans, today }: { bhajans: Bhajan[]; today: string 
     const withSongs = DEITY_OPTIONS.filter((d) =>
       bhajans.some((b) => b.deity === d.tag),
     )
-    const answer = withSongs[hashString(today + ':deitypick') % withSongs.length]
+    // Rotate with no repeats (post-cutover); the old hash repeated deities.
+    const answer =
+      today < ROTATION_CUTOVER
+        ? withSongs[hashString(today + ':deitypick') % withSongs.length]
+        : rotateSeeded(withSongs, dayIndexOf(today), 'rot:deitypick')
     const decoys = shuffleSeeded(
       withSongs.filter((d) => d.tag !== answer.tag),
       seededRng(today + ':decoys'),

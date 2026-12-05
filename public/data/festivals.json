@@ -22,5 +22,119 @@
     "tags": ["devi", "sarva-dharma"],
     "banner": "Happy Diwali! ✨ Light every lamp today — Antakshari joins the festival of lights!",
     "guestGame": "antakshari"
+  },
+  {
+    "date": "2026-12-20",
+    "name": "Vaikunta Ekadasi",
+    "emoji": "🚪",
+    "tags": ["narayana", "vittala"],
+    "banner": "Vaikunta Ekadasi! 🚪 The northern door is open — a day of Narayana bhajans, with Antakshari as the festival guest!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2026-12-25",
+    "name": "Christmas",
+    "emoji": "🌟",
+    "tags": ["jesus", "sarva-dharma"],
+    "banner": "Merry Christmas! 🌟 Love all, serve all — today the games sing of the one Lord in every name."
+  },
+  {
+    "date": "2027-01-14",
+    "name": "Makar Sankranti",
+    "emoji": "🌾",
+    "tags": ["sarva-dharma", "narayana"],
+    "banner": "Happy Sankranti! 🌾 The sun turns north — a harvest of bhajans awaits you today."
+  },
+  {
+    "date": "2027-03-06",
+    "name": "Maha Shivaratri",
+    "emoji": "🔱",
+    "tags": ["shiva"],
+    "banner": "Om Namah Shivaya! 🔱 A whole night of Shiva's glory — keep the bhajans flowing, with festival-guest Antakshari!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2027-04-15",
+    "name": "Sri Rama Navami",
+    "emoji": "🏹",
+    "tags": ["rama"],
+    "banner": "Sri Rama Navami blessings! 🏹 Sing the sweet name of Rama all day — Antakshari joins the celebration!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2027-04-20",
+    "name": "Hanuman Jayanti",
+    "emoji": "🚩",
+    "tags": ["anjaneya", "hanuman", "rama"],
+    "banner": "Jai Hanuman! 🚩 The mighty devotee's day — every game carries Rama's name in Hanuman's heart."
+  },
+  {
+    "date": "2027-05-06",
+    "name": "Easwaramma Day",
+    "emoji": "🌹",
+    "tags": ["sai"],
+    "banner": "Easwaramma Day 🌹 Remembering the blessed mother — a day of gratitude and Sai bhajans."
+  },
+  {
+    "date": "2027-05-20",
+    "name": "Buddha Purnima",
+    "emoji": "☸️",
+    "tags": ["buddha", "sarva-dharma"],
+    "banner": "Buddha Purnima ☸️ May all beings be happy — a gentle day of peace and sarva-dharma bhajans."
+  },
+  {
+    "date": "2027-07-18",
+    "name": "Guru Purnima",
+    "emoji": "🪔",
+    "tags": ["guru", "sai"],
+    "banner": "Guru Purnima pranams! 🪔 Offer every game today at the Guru's feet — Antakshari joins the offering!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2027-08-25",
+    "name": "Krishna Janmashtami",
+    "emoji": "🦚",
+    "tags": ["krishna", "vittala"],
+    "banner": "Janmashtami blessings! 🦚 Today every game sings of Krishna — and Antakshari returns as the festival guest!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2027-09-04",
+    "name": "Ganesh Chaturthi",
+    "emoji": "🐘",
+    "tags": ["ganesha"],
+    "banner": "Ganpati Bappa Morya! 🐘 A whole day of Vinayaka bhajans — with festival-guest Antakshari!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2027-10-09",
+    "name": "Vijaya Dashami",
+    "emoji": "🌺",
+    "tags": ["devi"],
+    "banner": "Vijaya Dashami! 🌺 The Mother's victory day — sing Her names and let goodness win in every game."
+  },
+  {
+    "date": "2027-10-29",
+    "name": "Diwali",
+    "emoji": "✨",
+    "tags": ["devi", "sarva-dharma"],
+    "banner": "Happy Diwali! ✨ Light every lamp today — Antakshari joins the festival of lights!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2027-11-13",
+    "name": "Global Akhanda Bhajan",
+    "emoji": "🎶",
+    "tags": ["sai", "sarva-dharma"],
+    "banner": "Global Akhanda Bhajan 🎶 24 hours of unbroken song around the world — add your voice, with festival-guest Antakshari!",
+    "guestGame": "antakshari"
+  },
+  {
+    "date": "2027-11-23",
+    "name": "Bhagawan's Birthday",
+    "emoji": "🪔",
+    "tags": ["sai"],
+    "banner": "Happy Birthday, Swami! 🪔 102nd Birthday of Bhagawan Sri Sathya Sai Baba — a full day of Sai bhajans and festival-guest Antakshari!",
+    "guestGame": "antakshari"
   }
 ]

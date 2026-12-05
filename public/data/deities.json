@@ -2,7 +2,7 @@
   "weekdayFamilies": {
     "0": { "label": "Sarva Dharma", "tags": ["sarva-dharma", "ganesha"], "emoji": "🕉️" },
     "1": { "label": "Shiva", "tags": ["shiva"], "emoji": "🔱" },
-    "2": { "label": "Hanuman & Rama", "tags": ["hanuman", "anjaneya", "rama"], "emoji": "🏹" },
+    "2": { "label": "Hanuman & Rama", "tags": ["hanuman", "anjaneya", "rama", "subrahmanya"], "emoji": "🏹" },
     "3": { "label": "Krishna", "tags": ["krishna", "vittala"], "emoji": "🪈" },
     "4": { "label": "Sai & Guru", "tags": ["sai", "guru"], "emoji": "🪔" },
     "5": { "label": "Devi", "tags": ["devi", "gayathri"], "emoji": "🌺" },
