@@ -44,7 +44,11 @@ export async function ensureSession(): Promise<string | null> {
       }
     })()
   }
-  return sessionPromise
+  const id = await sessionPromise
+  // null means the sign-in failed (e.g. the app opened offline). Forget
+  // the attempt so the next flush retries instead of stalling all session.
+  if (id === null) sessionPromise = null
+  return id
 }
 
 export async function upsertPlayer(deviceId: string, displayName: string): Promise<boolean> {

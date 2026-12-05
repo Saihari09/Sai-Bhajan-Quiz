@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Howl } from 'howler'
 import { useDailyBundle } from '../hooks/useDailyBundle'
+import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { useToastStore } from '../store/toastStore'
@@ -39,9 +40,9 @@ function minSwaps(order: number[]): number {
 }
 
 export function DeityPuzzlePage() {
-  const { bundle, bhajans, today } = useDailyBundle()
+  const { bundle, bhajans, today, error, retry } = useDailyBundle()
   if (!bundle || bhajans.length === 0) {
-    return <div className="flex-1 grid place-items-center text-xl text-ink-soft">Loading…</div>
+    return <LoadingOrRetry error={error} retry={retry} />
   }
   return <DeityPuzzleGame key={today} bhajans={bhajans} today={today} />
 }

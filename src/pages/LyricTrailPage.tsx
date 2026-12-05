@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
+import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { useToastStore } from '../store/toastStore'
@@ -13,9 +14,9 @@ const HINT_COST = 10
 const FLOOR = 40
 
 export function LyricTrailPage() {
-  const { bundle, today } = useDailyBundle()
+  const { bundle, today, error, retry } = useDailyBundle()
   if (!bundle) {
-    return <div className="flex-1 grid place-items-center text-xl text-ink-soft">Loading…</div>
+    return <LoadingOrRetry error={error} retry={retry} />
   }
   return <LyricTrailGame key={today} bundle={bundle} today={today} />
 }

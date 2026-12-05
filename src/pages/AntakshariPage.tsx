@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { Howl } from 'howler'
 import { useDailyBundle } from '../hooks/useDailyBundle'
+import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
 import { useToastStore } from '../store/toastStore'
 import { BhajanPicker } from '../components/v2/BhajanPicker'
@@ -34,9 +35,9 @@ interface LinkResult {
 }
 
 export function AntakshariPage() {
-  const { bundle, bhajans, today } = useDailyBundle()
+  const { bundle, bhajans, today, error, retry } = useDailyBundle()
   if (!bundle || bhajans.length === 0) {
-    return <div className="flex-1 grid place-items-center text-xl text-ink-soft">Loading…</div>
+    return <LoadingOrRetry error={error} retry={retry} />
   }
   return <AntakshariGame key={today} bundle={bundle} bhajans={bhajans} today={today} />
 }

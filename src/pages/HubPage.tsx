@@ -8,6 +8,7 @@ import { NotificationPrompt } from '../components/NotificationPrompt'
 import { useInstallStore } from '../store/installStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { useDailyBundle } from '../hooks/useDailyBundle'
+import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore, dayPoints, lifetimeLamps, currentStreak } from '../store/progressStore'
 import { Celebration } from '../components/v2/Celebration'
 import { playChime } from '../lib/chime'
@@ -22,7 +23,7 @@ import { trackEvent } from '../lib/analytics'
 import { GAME_META } from '../lib/daily'
 
 export function HubPage() {
-  const { bundle, today } = useDailyBundle()
+  const { bundle, today, error, retry } = useDailyBundle()
   const { search } = useLocation()
   const isPastDay = today !== realTodayString()
   const day = useProgressStore((s) => s.days[today])
@@ -69,7 +70,7 @@ export function HubPage() {
     Object.keys(day?.results ?? {}).length >= 1
 
   if (!bundle) {
-    return <div className="flex-1 grid place-items-center text-xl text-ink-soft">Loading today's satsang…</div>
+    return <LoadingOrRetry error={error} retry={retry} label="Loading today's satsang…" />
   }
 
   const doneCount = bundle.games.filter((g) => day?.results[g]).length

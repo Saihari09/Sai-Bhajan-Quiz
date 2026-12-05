@@ -1,21 +1,13 @@
 import type { Bhajan, Schedule } from '../types/bhajan'
 import { getTodayString } from './dateUtils'
+import { loadJson } from './loadJson'
 
-let bhajansCache: Bhajan[] | null = null
-let scheduleCache: Schedule | null = null
-
-export async function loadBhajans(): Promise<Bhajan[]> {
-  if (bhajansCache) return bhajansCache
-  const res = await fetch(import.meta.env.BASE_URL + 'data/bhajans.json')
-  bhajansCache = await res.json()
-  return bhajansCache!
+export function loadBhajans(): Promise<Bhajan[]> {
+  return loadJson<Bhajan[]>('data/bhajans.json')
 }
 
-export async function loadSchedule(): Promise<Schedule> {
-  if (scheduleCache) return scheduleCache
-  const res = await fetch(import.meta.env.BASE_URL + 'data/schedule.json')
-  scheduleCache = await res.json()
-  return scheduleCache!
+export function loadSchedule(): Promise<Schedule> {
+  return loadJson<Schedule>('data/schedule.json')
 }
 
 /**

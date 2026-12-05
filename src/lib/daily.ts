@@ -1,5 +1,6 @@
 import type { Bhajan } from '../types/bhajan'
 import { loadBhajans, loadSchedule } from './schedule'
+import { loadJson } from './loadJson'
 import { dayIndexOf, hashString, pickSeeded, rotateSeeded } from './seeded'
 
 /**
@@ -39,29 +40,16 @@ export interface Festival {
   guestGame?: GameId
 }
 
-let deitiesCache: DeitiesData | null = null
-let quotesCache: Quote[] | null = null
-let festivalsCache: Festival[] | null = null
-
-export async function loadFestivals(): Promise<Festival[]> {
-  if (festivalsCache) return festivalsCache
-  const res = await fetch(import.meta.env.BASE_URL + 'data/festivals.json')
-  festivalsCache = await res.json()
-  return festivalsCache!
+export function loadFestivals(): Promise<Festival[]> {
+  return loadJson<Festival[]>('data/festivals.json')
 }
 
-export async function loadDeities(): Promise<DeitiesData> {
-  if (deitiesCache) return deitiesCache
-  const res = await fetch(import.meta.env.BASE_URL + 'data/deities.json')
-  deitiesCache = await res.json()
-  return deitiesCache!
+export function loadDeities(): Promise<DeitiesData> {
+  return loadJson<DeitiesData>('data/deities.json')
 }
 
-export async function loadQuotes(): Promise<Quote[]> {
-  if (quotesCache) return quotesCache
-  const res = await fetch(import.meta.env.BASE_URL + 'data/quotes.json')
-  quotesCache = await res.json()
-  return quotesCache!
+export function loadQuotes(): Promise<Quote[]> {
+  return loadJson<Quote[]>('data/quotes.json')
 }
 
 /** Noon-anchored so the weekday never shifts across timezones/DST. */

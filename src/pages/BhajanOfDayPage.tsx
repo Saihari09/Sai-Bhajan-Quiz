@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
+import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
 import { useClip } from '../hooks/useClip'
 import { DEITY_OPTIONS } from '../types/bhajan'
 
 export function BhajanOfDayPage() {
-  const { bundle, today } = useDailyBundle()
+  const { bundle, today, error, retry } = useDailyBundle()
   const heardleDone = useProgressStore((s) => Boolean(s.days[today]?.results['heardle']))
   const markListened = useProgressStore((s) => s.markListened)
   const [spoilerOk, setSpoilerOk] = useState(false)
 
   if (!bundle) {
-    return <div className="flex-1 grid place-items-center text-xl text-ink-soft">Loading…</div>
+    return <LoadingOrRetry error={error} retry={retry} />
   }
 
   if (!heardleDone && !spoilerOk) {

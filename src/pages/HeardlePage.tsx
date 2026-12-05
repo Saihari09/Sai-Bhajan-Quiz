@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
+import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
 import { useToastStore } from '../store/toastStore'
 import { useClip, type ClipStage } from '../hooks/useClip'
@@ -23,9 +24,9 @@ const STAGES: { sprite: ClipStage; seconds: number; points: number }[] = [
 const REVEAL_POINTS = 40
 
 export function HeardlePage() {
-  const { bundle, bhajans, today } = useDailyBundle()
+  const { bundle, bhajans, today, error, retry } = useDailyBundle()
   if (!bundle || bhajans.length === 0) {
-    return <div className="flex-1 grid place-items-center text-xl text-ink-soft">Loading…</div>
+    return <LoadingOrRetry error={error} retry={retry} />
   }
   return <HeardleGame key={today} bundle={bundle} bhajans={bhajans} today={today} />
 }
