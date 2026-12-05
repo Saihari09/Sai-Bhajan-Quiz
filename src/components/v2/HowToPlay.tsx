@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 
 const RULES: { emoji: string; title: string; rule: string }[] = [
-  { emoji: '🎵', title: 'Guess the Bhajan', rule: 'Hear 5 seconds and pick from four close choices. Not sure? Unlock 10s and 13s clips and recall the name by typing. Replays are always free.' },
+  { emoji: '🎵', title: 'Guess the Bhajan', rule: 'Hear 5 seconds and recall the name — type a few letters and tap it in the list. Not sure? Unlock the 10s and 13s clips, each with a gentle hint. Replays are always free.' },
   { emoji: '🧩', title: 'Build the Line', rule: "Sing today's line in your head and tap its words into order." },
   { emoji: '✏️', title: 'Bhajan Crossword', rule: "Fill the mini crossword — clues come from today's bhajan and bhakti words. Type on the big keypad; wrong letters gently clear themselves." },
   { emoji: '🔡', title: 'Naamavali Search', rule: 'One divine name hides in each grid — any direction, even backwards. Drag your finger across it (or tap its first and last letters).' },

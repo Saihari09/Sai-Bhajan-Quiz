@@ -13,13 +13,15 @@ interface Props {
   requireTyping?: boolean
   excludeIds?: string[]
   placeholder?: string
+  /** Heardle: the deity is a paid hint, so the list must not show it. */
+  hideDeity?: boolean
 }
 
 function deityName(tag: string): string {
   return DEITY_OPTIONS.find((d) => d.tag === tag)?.displayName ?? tag
 }
 
-export function BhajanPicker({ bhajans, onSelect, filterPrefix, requireTyping, excludeIds = [], placeholder }: Props) {
+export function BhajanPicker({ bhajans, onSelect, filterPrefix, requireTyping, excludeIds = [], placeholder, hideDeity }: Props) {
   const [query, setQuery] = useState('')
 
   const results = useMemo(() => {
@@ -70,9 +72,11 @@ export function BhajanPicker({ bhajans, onSelect, filterPrefix, requireTyping, e
                 aria-selected="false"
               >
                 <span className="text-lg text-ink">{b.title}</span>
-                <span className="shrink-0 rounded-full bg-ivory border border-line px-2.5 py-0.5 text-sm text-ink-soft">
-                  {deityName(b.deity)}
-                </span>
+                {!hideDeity && (
+                  <span className="shrink-0 rounded-full bg-ivory border border-line px-2.5 py-0.5 text-sm text-ink-soft">
+                    {deityName(b.deity)}
+                  </span>
+                )}
               </button>
             </li>
           ))}

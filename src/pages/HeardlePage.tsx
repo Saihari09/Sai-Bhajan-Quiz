@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
 import { useProgressStore } from '../store/progressStore'
@@ -8,8 +8,8 @@ import { BhajanPicker } from '../components/v2/BhajanPicker'
 import { NextGameBar } from '../components/v2/NextGameBar'
 import { useGameTimer } from '../hooks/useGameTimer'
 import { formatSeconds } from '../lib/dateUtils'
-import { seededRng, shuffleSeeded } from '../lib/seeded'
 import { startSyllableOf } from '../lib/antakshari'
+import { normalize } from '../lib/textNorm'
 import { DEITY_OPTIONS } from '../types/bhajan'
 import { trackEvent } from '../lib/analytics'
 import type { Bhajan } from '../types/bhajan'
@@ -49,43 +49,21 @@ function HeardleGame({
   )
 
   const [stage, setStage] = useState(0)
-  const [wrongGuesses, setWrongGuesses] = useState<string[]>([])
+  const [wrongGuesses, setWrongGuesses] = useState<Bhajan[]>([])
   // solvedAt: stage index it was named at, or 'reveal'
   const [solvedAt, setSolvedAt] = useState<number | 'reveal' | null>(savedResult ? 0 : null)
   const elapsed = useGameTimer()
 
-  // Stage 1 is multiple choice — four deliberately-close options (same
-  // deity family or same opening syllable). Later stages open free recall.
-  const options = useMemo(() => {
-    const rng = seededRng(today + ':heardleopts')
-    const sameDeity = shuffleSeeded(
-      bhajans.filter((b) => b.id !== answer.id && b.deity === answer.deity),
-      rng,
-    )
-    const sameStart = shuffleSeeded(
-      bhajans.filter(
-        (b) =>
-          b.id !== answer.id &&
-          b.deity !== answer.deity &&
-          startSyllableOf(b) === startSyllableOf(answer),
-      ),
-      rng,
-    )
-    const anyOther = shuffleSeeded(
-      bhajans.filter((b) => b.id !== answer.id && b.deity !== answer.deity),
-      rng,
-    )
-    const decoys: Bhajan[] = []
-    for (const pool of [sameDeity, sameStart, anyOther]) {
-      for (const b of pool) {
-        if (decoys.length >= 3) break
-        if (!decoys.some((d) => d.id === b.id)) decoys.push(b)
-      }
-    }
-    return shuffleSeeded([answer, ...decoys], seededRng(today + ':heardleshuffle'))
-  }, [bhajans, answer, today])
-
   const done = solvedAt !== null || Boolean(savedResult)
+
+  // No options anymore (tester feedback: four choices made round 1 too
+  // easy). Every stage is recall by typing; longer clips bring hints.
+  const answerDeityName =
+    DEITY_OPTIONS.find((d) => d.tag === answer.deity)?.displayName ?? answer.deity
+  const HINTS: string[] = [
+    `It praises ${answerDeityName}`,
+    `The title starts with “${startSyllableOf(answer)}…”`,
+  ]
 
   const advance = () => {
     if (stage < STAGES.length - 1) {
@@ -100,14 +78,17 @@ function HeardleGame({
 
   const guess = (b: Bhajan) => {
     if (done) return
-    if (b.id === answer.id) {
+    // Same-title entries (the library has duplicates, e.g. bhajan-045/099)
+    // count as correct — the singer named the right bhajan.
+    const isRight = b.id === answer.id || normalize(b.title) === normalize(answer.title)
+    if (isRight) {
       const points = STAGES[stage].points
       setSolvedAt(stage)
       recordResult(today, 'heardle', points, elapsed())
       trackEvent('heardle_solve', today)
       play('full')
     } else {
-      setWrongGuesses([...wrongGuesses, b.title])
+      setWrongGuesses([...wrongGuesses, b])
       showToast('Not this one — try once more 🙏')
       advance()
     }
@@ -185,39 +166,33 @@ function HeardleGame({
       </button>
       <p className="text-center text-base text-ink-soft">Replay as many times as you like — it's free</p>
 
-      {stage === 0 ? (
-        <>
-          {/* First listen: four close choices — same deity or same opening */}
-          <div className="grid grid-cols-1 gap-2.5">
-            {options.map((b) => (
-              <button
-                key={b.id}
-                onClick={() => guess(b)}
-                disabled={wrongGuesses.includes(b.title)}
-                className="min-h-12 rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg font-semibold text-ink active:border-turmeric disabled:opacity-35"
-              >
-                {b.title}
-              </button>
-            ))}
-          </div>
-          <p className="-mt-1 text-center text-base text-ink-soft">
-            One of these four is today's bhajan — listen closely, they're cousins 😉
-          </p>
-        </>
-      ) : (
-        <>
-          <BhajanPicker bhajans={bhajans} onSelect={guess} placeholder="Type the bhajan's name…" />
-          <p className="-mt-2 text-center text-base text-ink-soft">
-            Now from memory: type a few letters, then <b>tap the bhajan's name in the list</b>
-          </p>
-        </>
+      {/* Hints unlock with the longer clips — recall stays the only way in */}
+      {stage > 0 && (
+        <div className="flex flex-col gap-1.5 rounded-2xl border border-gold bg-ivory px-4 py-3">
+          {HINTS.slice(0, stage).map((h, i) => (
+            <p key={i} className="text-lg text-ink">
+              💡 {h}
+            </p>
+          ))}
+        </div>
       )}
+
+      <BhajanPicker
+        bhajans={bhajans}
+        onSelect={guess}
+        excludeIds={wrongGuesses.map((b) => b.id)}
+        hideDeity
+        placeholder="Type the bhajan's name…"
+      />
+      <p className="-mt-2 text-center text-base text-ink-soft">
+        From memory: type a few letters, then <b>tap the bhajan's name in the list</b>
+      </p>
 
       {wrongGuesses.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          {wrongGuesses.map((t, i) => (
-            <p key={i} className="rounded-xl bg-ivory px-4 py-2 text-lg text-ink-soft">
-              🙏 {t}
+          {wrongGuesses.map((b) => (
+            <p key={b.id} className="rounded-xl bg-ivory px-4 py-2 text-lg text-ink-soft">
+              🙏 {b.title}
             </p>
           ))}
         </div>
@@ -225,7 +200,7 @@ function HeardleGame({
 
       <button onClick={advance} className="min-h-12 text-lg text-turmeric-deep underline">
         {stage < STAGES.length - 1
-          ? `Unlock the ${STAGES[stage + 1].seconds}s clip (${STAGES[stage + 1].points} pts)`
+          ? `Unlock the ${STAGES[stage + 1].seconds}s clip + a hint (${STAGES[stage + 1].points} pts)`
           : `Reveal the bhajan (${REVEAL_POINTS} pts)`}
       </button>
     </div>
