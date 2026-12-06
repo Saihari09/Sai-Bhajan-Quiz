@@ -67,12 +67,38 @@ const STATIC_BANK: XwEntry[] = [
   { answer: 'ANANDA', clue: 'Divine bliss' },
   { answer: 'JYOTHI', clue: 'The sacred flame of light' },
   { answer: 'NAIVEDYA', clue: 'Food offered to the Lord first' },
-  { answer: 'PARTHI', clue: 'Puttaparthi, endearingly short' },
+  { answer: 'PARTHI', clue: "Swami's village, endearingly short" },
   { answer: 'SEVADAL', clue: 'The volunteers in scarves who serve' },
 ]
 
 function lettersOnly(s: string): string {
   return s.replace(/[^A-Za-z]/g, '').toUpperCase()
+}
+
+/**
+ * Blank EVERY token matching the answer, not just the first — a plain
+ * `replace` turned “Sundara Sundara Vinayaka” into “______ Sundara
+ * Vinayaka”, handing the answer over. Punctuation around the word stays.
+ */
+export function blankWord(text: string, word: string): string {
+  const target = lettersOnly(word)
+  if (!target) return text
+  return text
+    .split(/(\s+)/)
+    .map((tok) => (lettersOnly(tok) === target ? tok.replace(/[A-Za-z]+/g, '______') : tok))
+    .join('')
+}
+
+/** Clue text as comparable tokens, for leak checks between entries. */
+function clueTokens(clue: string): string[] {
+  return clue.split(/\s+/).map(lettersOnly).filter(Boolean)
+}
+
+/** True when `answer` can be read inside `clue` (whole token, or within one for longer answers). */
+export function answerLeaksInClue(answer: string, clue: string): boolean {
+  return clueTokens(clue).some(
+    (t) => t === answer || (answer.length >= 5 && t.includes(answer)),
+  )
 }
 
 const STOPWORDS = new Set([
@@ -120,14 +146,13 @@ export function buildAnswerBank(
   }
   const picked = shuffleSeeded(lineWords, seededRng(seed + ':xwl'))
   for (const { word, line } of picked.slice(0, 6)) {
-    const blanked = line.replace(word, '______')
-    add(word, `Complete today's line: “${blanked}”`)
+    add(word, `Complete today's line: “${blankWord(line, word)}”`)
   }
 
   // 3. Longest word of the title.
   const titleWord = bhajan.title.split(/\s+/).sort((a, b) => b.length - a.length)[0]
   if (titleWord && !used.has(lettersOnly(titleWord))) {
-    add(titleWord, `From today's bhajan title: “${bhajan.title.replace(titleWord, '______')}”`)
+    add(titleWord, `From today's bhajan title: “${blankWord(bhajan.title, titleWord)}”`)
   }
 
   // 4. Today's quote, blanked (Sai's suggestion).
@@ -140,7 +165,7 @@ export function buildAnswerBank(
       })
     const qPick = shuffleSeeded(qWords, seededRng(seed + ':xwq')).slice(0, 2)
     for (const w of qPick) {
-      add(w, `From today's quote: “${quote.text.replace(w, '______')}” — ${quote.author}`)
+      add(w, `From today's quote: “${blankWord(quote.text, w)}” — ${quote.author}`)
     }
   }
 
@@ -153,17 +178,24 @@ export function buildAnswerBank(
     for (const n of names) add(n, `${family.emoji} One of the divine names sung today`)
   }
 
-  // 6. A word from the English meaning.
-  const meaningWords = bhajan.lyrics.translation
-    .split(/\s+/)
-    .filter((w) => {
+  // 6. A word from the English meaning. The clue windows AROUND the
+  // picked word — the old first-24-words snippet could miss the word
+  // entirely, leaving a clue with no blank in it.
+  const allMeaningWords = bhajan.lyrics.translation.split(/\s+/)
+  const meaningWords = allMeaningWords
+    .map((w, i) => ({ w, i }))
+    .filter(({ w }) => {
       const c = lettersOnly(w)
       return c.length >= 5 && c.length <= 9 && !STOPWORDS.has(c) && !used.has(c)
     })
   const mPick = shuffleSeeded(meaningWords, seededRng(seed + ':xwm')).slice(0, 1)
-  for (const w of mPick) {
-    const blanked = bhajan.lyrics.translation.split(/\s+/).slice(0, 24).join(' ').replace(w, '______')
-    add(w, `From today's meaning: “${blanked}…”`)
+  for (const { w, i } of mPick) {
+    const from = Math.max(0, i - 10)
+    const to = Math.min(allMeaningWords.length, i + 11)
+    const blanked = blankWord(allMeaningWords.slice(from, to).join(' '), w)
+    const pre = from > 0 ? '…' : ''
+    const post = to < allMeaningWords.length ? '…' : ''
+    add(w, `From today's meaning: “${pre}${blanked}${post}”`)
   }
 
   // 7. Bhakti vocabulary fills any remaining gaps.
@@ -220,7 +252,7 @@ export function generateCrossword(bank: XwEntry[], seed: string, target = 6): Cr
     // Daily-fresh answers first — statics only pad the pool (repeat fix).
     const fresh = shuffleSeeded(bank.filter((e) => e.fresh), rng)
     const statics = shuffleSeeded(bank.filter((e) => !e.fresh), rng)
-    const pool = [...fresh, ...statics].slice(0, target + 5)
+    const pool = [...fresh, ...statics].slice(0, target + 8)
     pool.sort((a, b) => b.answer.length - a.answer.length)
 
     const cells = new Map<string, string>()
@@ -228,6 +260,16 @@ export function generateCrossword(bank: XwEntry[], seed: string, target = 6): Cr
 
     for (const entry of pool) {
       if (placed.length >= target) break
+      // Cross-clue leak guard: never place a word that can be read in
+      // another placed clue (e.g. the title clue spelling out a lyric
+      // answer), nor one whose own clue spells out a placed answer.
+      if (
+        placed.some(
+          (p) => answerLeaksInClue(entry.answer, p.clue) || answerLeaksInClue(p.answer, entry.clue),
+        )
+      ) {
+        continue
+      }
       if (placed.length === 0) {
         const p: Placement = {
           row: Math.floor(WORK / 2),
