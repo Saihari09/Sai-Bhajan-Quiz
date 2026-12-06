@@ -63,7 +63,9 @@ function OneSearchGame({
   }
 
   const trySelection = (a: { row: number; col: number }, b: { row: number; col: number }) => {
-    if (!round) return
+    // The 700ms found-flash is a frozen moment: a second drag used to
+    // queue another advance (skipping a round) or charge a wrong pick.
+    if (!round || foundFlash.size > 0) return
     if (isCorrectSelection(round, a, b)) {
       // Flash the found name, then refresh to the next round's grid.
       const cells = new Set<string>()
@@ -155,8 +157,9 @@ function OneSearchGame({
   }, [dragStart, dragCell])
 
   const useHint = () => {
-    if (!round) return
-    setHints(hints + 1)
+    if (!round || foundFlash.size > 0) return
+    // The hint stays lit for the whole round — showing it again is free.
+    if (hintCells.size === 0) setHints(hints + 1)
     setHintCells(new Set([`${round.start.row},${round.start.col}`]))
     showToast(`It begins at the glowing “${round.name[0]}”`)
   }

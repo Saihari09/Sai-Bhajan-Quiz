@@ -13,6 +13,8 @@ export interface DayProgress {
   results: Partial<Record<GameId, GameResult>>
   /** Listening to the Bhajan of the Day also lights the day's lamp. */
   listened?: boolean
+  /** When the listen happened — lets the streak tell live play from archive backfill. */
+  listenedAt?: string
 }
 
 interface ProgressState {
@@ -57,7 +59,12 @@ export const useProgressStore = create<ProgressState>()(
       markListened: (date) => {
         const day = get().days[date] ?? { results: {} }
         if (day.listened) return
-        set({ days: { ...get().days, [date]: { ...day, listened: true } } })
+        set({
+          days: {
+            ...get().days,
+            [date]: { ...day, listened: true, listenedAt: new Date().toISOString() },
+          },
+        })
       },
 
       ackMigration: () => set({ justMigrated: false }),
@@ -95,17 +102,33 @@ export function dayPoints(day: DayProgress | undefined): number {
   return Object.values(day.results).reduce((sum, r) => sum + (r?.points ?? 0), 0)
 }
 
+const fmtLocal = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/**
+ * True when this day was played ON that day (by the device's clock).
+ * Playing a past day from the archive still lights its lamp for the
+ * Mala, but it must not backfill the 🔥 streak — that one celebrates
+ * actually showing up daily.
+ */
+export function playedOnDate(date: string, day: DayProgress | undefined): boolean {
+  if (!day) return false
+  const sameDay = (iso: string) => fmtLocal(new Date(iso)) === date
+  if (Object.values(day.results).some((r) => r && sameDay(r.completedAt))) return true
+  if (day.listenedAt) return sameDay(day.listenedAt)
+  // Legacy listens have no timestamp — keep the benefit of the doubt.
+  return day.listened === true
+}
+
 /**
  * Consecutive days sung, ending today (or yesterday if today is still
  * unplayed). Purely celebratory — nothing is lost when it resets.
  */
 export function currentStreak(days: Record<string, DayProgress>, today: string): number {
-  const fmt = (d: Date) =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   const d = new Date(today + 'T12:00:00')
-  if (!dayLampLit(days[fmt(d)])) d.setDate(d.getDate() - 1)
+  if (!playedOnDate(fmtLocal(d), days[fmtLocal(d)])) d.setDate(d.getDate() - 1)
   let streak = 0
-  while (dayLampLit(days[fmt(d)])) {
+  while (playedOnDate(fmtLocal(d), days[fmtLocal(d)])) {
     streak++
     d.setDate(d.getDate() - 1)
   }

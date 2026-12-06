@@ -38,6 +38,8 @@ function LyricTrailGame({
   const [progress, setProgress] = useState(() => (savedResult ? puzzle.path.length : 0))
   const [hints, setHints] = useState(0)
   const [flash, setFlash] = useState<string | null>(null)
+  // Which cell the player already paid a hint for — re-showing it is free.
+  const [hintedFor, setHintedFor] = useState<string | null>(null)
 
   const done = progress >= puzzle.path.length
   const tracedCells = useMemo(() => {
@@ -75,8 +77,12 @@ function LyricTrailGame({
 
   const useHint = () => {
     if (done || !nextCell) return
-    setHints(hints + 1)
-    setFlash(`${nextCell.row},${nextCell.col}`)
+    const key = `${nextCell.row},${nextCell.col}`
+    if (hintedFor !== key) {
+      setHints(hints + 1)
+      setHintedFor(key)
+    }
+    setFlash(key)
     setTimeout(() => setFlash(null), 1600)
   }
 

@@ -66,13 +66,16 @@ function LineBuilderGame({
     )
   }, [line, today, roundIdx])
 
-  const advanceRound = () => {
+  // hintsNow is passed through from tapTile/useHint because a hint that
+  // completes the final line scores in the same tick as setHints — the
+  // state variable would still hold the old count (the last hint was free).
+  const advanceRound = (hintsNow: number) => {
     const next = roundIdx + 1
     setRoundIdx(next)
     setPlacedCount(0)
     setUsedTiles(new Set())
     if (next >= rounds.length) {
-      const points = Math.max(100 - hints * HINT_COST - wrongTaps * WRONG_COST, FLOOR)
+      const points = Math.max(100 - hintsNow * HINT_COST - wrongTaps * WRONG_COST, FLOOR)
       recordResult(today, 'linebuilder', points, elapsed())
       trackEvent('linebuilder_complete', today)
       showToast(`The line is yours — ${points} points 🎶`)
@@ -82,7 +85,7 @@ function LineBuilderGame({
     }
   }
 
-  const tapTile = (tileKey: number, word: string) => {
+  const tapTile = (tileKey: number, word: string, hintsNow: number = hints) => {
     if (!line || usedTiles.has(tileKey)) return
     if (word === line.words[placedCount]) {
       const nextUsed = new Set(usedTiles)
@@ -90,7 +93,7 @@ function LineBuilderGame({
       setUsedTiles(nextUsed)
       const nextPlaced = placedCount + 1
       setPlacedCount(nextPlaced)
-      if (nextPlaced >= line.words.length) advanceRound()
+      if (nextPlaced >= line.words.length) advanceRound(hintsNow)
     } else {
       // Wrong word costs a little (−5) so tapping blindly can't win.
       setWrongTaps(wrongTaps + 1)
@@ -106,11 +109,12 @@ function LineBuilderGame({
 
   const useHint = () => {
     if (!line) return
-    setHints(hints + 1)
+    const hintsNow = hints + 1
+    setHints(hintsNow)
     // Place the next word for them.
     const nextWord = line.words[placedCount]
     const tile = tiles.find((t) => !usedTiles.has(t.i) && t.word === nextWord)
-    if (tile) tapTile(tile.i, tile.word)
+    if (tile) tapTile(tile.i, tile.word, hintsNow)
     showToast(`“${nextWord}” 🙏`)
   }
 
