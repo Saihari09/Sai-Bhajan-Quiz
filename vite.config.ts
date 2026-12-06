@@ -26,9 +26,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
+        // Fonts are cached on first use (below) instead of being precached:
+        // only the weights and scripts a device actually renders get fetched.
+        globPatterns: ['**/*.{js,css,html,svg,png,webp}'],
         navigateFallbackDenylist: [/OneSignalSDKWorker\.js$/],
         runtimeCaching: [
+          {
+            urlPattern: /\.woff2$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'fonts', expiration: { maxEntries: 20, maxAgeSeconds: 365 * 24 * 60 * 60 } },
+          },
           {
             urlPattern: /\/audio\/clips\/.+\.mp3$/,
             handler: 'CacheFirst',
@@ -37,7 +44,14 @@ export default defineConfig({
           {
             urlPattern: /\/data\/.+\.json$/,
             handler: 'NetworkFirst',
-            options: { cacheName: 'bhajan-data', expiration: { maxAgeSeconds: 24 * 60 * 60 } },
+            options: {
+              cacheName: 'bhajan-data',
+              // Slow satsang-hall networks: fall back to the cached copy
+              // after 3s instead of spinning. Cache kept a week so a few
+              // offline days in a row still open.
+              networkTimeoutSeconds: 3,
+              expiration: { maxAgeSeconds: 7 * 24 * 60 * 60 },
+            },
           },
           {
             urlPattern: /\/images\/deities\/.+\.(jpg|jpeg|png|webp)$/,

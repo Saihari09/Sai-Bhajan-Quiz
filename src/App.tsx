@@ -1,21 +1,7 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router'
 import { HubPage } from './pages/HubPage'
-import { BhajanOfDayPage } from './pages/BhajanOfDayPage'
-import { HeardlePage } from './pages/HeardlePage'
-import { WordSearchPage } from './pages/WordSearchPage'
-import { AntakshariPage } from './pages/AntakshariPage'
-import { LyricTrailPage } from './pages/LyricTrailPage'
-import { CrosswordPage } from './pages/CrosswordPage'
-import { DeityPuzzlePage } from './pages/DeityPuzzlePage'
-import { LineBuilderPage } from './pages/LineBuilderPage'
-import { LeaderboardPage } from './pages/LeaderboardPage'
-import { PreviousDaysPage } from './pages/PreviousDaysPage'
 import { startScoreSync } from './lib/scoreSync'
-import { GamePage } from './pages/GamePage'
-import { RevealPage } from './pages/RevealPage'
-import { AdminPage } from './pages/AdminPage'
-import { ArchivePage } from './pages/ArchivePage'
 import { InstallBanner } from './components/InstallBanner'
 import { SettingsSheet } from './components/v2/SettingsSheet'
 import { HowToPlay } from './components/v2/HowToPlay'
@@ -24,6 +10,26 @@ import { setDeferredPrompt } from './lib/installPrompt'
 import { useInstallStore } from './store/installStore'
 import { useSettingsStore, applyTextScale } from './store/settingsStore'
 import { migrateFromV1 } from './store/progressStore'
+
+// Only the hub ships in the first bundle — every other route loads on tap.
+const BhajanOfDayPage = lazy(() => import('./pages/BhajanOfDayPage').then((m) => ({ default: m.BhajanOfDayPage })))
+const HeardlePage = lazy(() => import('./pages/HeardlePage').then((m) => ({ default: m.HeardlePage })))
+const WordSearchPage = lazy(() => import('./pages/WordSearchPage').then((m) => ({ default: m.WordSearchPage })))
+const AntakshariPage = lazy(() => import('./pages/AntakshariPage').then((m) => ({ default: m.AntakshariPage })))
+const LyricTrailPage = lazy(() => import('./pages/LyricTrailPage').then((m) => ({ default: m.LyricTrailPage })))
+const CrosswordPage = lazy(() => import('./pages/CrosswordPage').then((m) => ({ default: m.CrosswordPage })))
+const DeityPuzzlePage = lazy(() => import('./pages/DeityPuzzlePage').then((m) => ({ default: m.DeityPuzzlePage })))
+const LineBuilderPage = lazy(() => import('./pages/LineBuilderPage').then((m) => ({ default: m.LineBuilderPage })))
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })))
+const PreviousDaysPage = lazy(() => import('./pages/PreviousDaysPage').then((m) => ({ default: m.PreviousDaysPage })))
+const GamePage = lazy(() => import('./pages/GamePage').then((m) => ({ default: m.GamePage })))
+const RevealPage = lazy(() => import('./pages/RevealPage').then((m) => ({ default: m.RevealPage })))
+const ArchivePage = lazy(() => import('./pages/ArchivePage').then((m) => ({ default: m.ArchivePage })))
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })))
+
+function RouteLoading() {
+  return <p className="px-4 py-10 text-center text-lg text-ink-soft">Loading… 🪔</p>
+}
 
 const WELCOME_KEY = 'bhajan-bodh-welcome-seen'
 
@@ -81,6 +87,7 @@ function App() {
           </div>
         </header>
         <main className="flex flex-1 flex-col">
+          <Suspense fallback={<RouteLoading />}>
           <Routes>
             <Route path="/" element={<HubPage />} />
             <Route path="/bhajan" element={<BhajanOfDayPage />} />
@@ -99,6 +106,7 @@ function App() {
             <Route path="/archive" element={<ArchivePage />} />
             <Route path="/admin" element={<AdminPage />} />
           </Routes>
+          </Suspense>
         </main>
         {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
         <HowToPlay

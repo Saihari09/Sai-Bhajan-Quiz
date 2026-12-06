@@ -34,6 +34,24 @@ interface OneSignalApi {
   }
 }
 
+const SDK_URL = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'
+let sdkRequested = false
+
+/**
+ * Inject the OneSignal SDK on demand. Most visitors never opt in to
+ * notifications, so the ~100 KB SDK is not loaded at startup — only when
+ * permission is already granted (to keep the subscription fresh) or when
+ * the user taps "Enable Notifications".
+ */
+function loadSdk(): void {
+  if (sdkRequested) return
+  sdkRequested = true
+  const s = document.createElement('script')
+  s.src = SDK_URL
+  s.defer = true
+  document.head.appendChild(s)
+}
+
 export function initOneSignal(): void {
   window.OneSignalDeferred = window.OneSignalDeferred || []
   window.OneSignalDeferred.push(async (OneSignal) => {
@@ -47,9 +65,13 @@ export function initOneSignal(): void {
       console.error('[OneSignal] init failed', err)
     }
   })
+  // Already-subscribed devices load the SDK so their subscription stays
+  // fresh; everyone else skips the download until they opt in.
+  if (hasNotificationPermission()) loadSdk()
 }
 
 export function requestNotificationPermission(): void {
+  loadSdk()
   window.OneSignalDeferred = window.OneSignalDeferred || []
   window.OneSignalDeferred.push(async (OneSignal) => {
     try {

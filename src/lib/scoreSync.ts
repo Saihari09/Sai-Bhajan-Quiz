@@ -1,12 +1,6 @@
 import { useProgressStore } from '../store/progressStore'
 import { useSettingsStore } from '../store/settingsStore'
-import {
-  isConfigured,
-  ensureSession,
-  upsertPlayer,
-  submitScores,
-  type ScoreRow,
-} from './backend'
+import type { ScoreRow } from './backend'
 
 const SYNC_KEY = 'bhajan-bodh-synced'
 
@@ -26,9 +20,12 @@ let flushing = false
  * retries on every app open and after every completion.
  */
 export async function flushScores(): Promise<void> {
-  if (!isConfigured() || flushing) return
+  if (flushing) return
   flushing = true
   try {
+    // Loaded on demand so supabase-js stays out of the startup bundle.
+    const { isConfigured, ensureSession, upsertPlayer, submitScores } = await import('./backend')
+    if (!isConfigured()) return
     const deviceId = await ensureSession()
     if (!deviceId) return
 
@@ -62,9 +59,10 @@ export async function flushScores(): Promise<void> {
   }
 }
 
-/** Wire once at app start: sync now, then after every recorded result. */
+/** Wire once at app start: sync shortly after boot, then after every recorded result. */
 export function startScoreSync(): void {
-  void flushScores()
+  // Give first paint and today's data the network first; scores can wait a moment.
+  setTimeout(() => void flushScores(), 2500)
   useProgressStore.subscribe((state, prev) => {
     if (state.days !== prev.days) void flushScores()
   })

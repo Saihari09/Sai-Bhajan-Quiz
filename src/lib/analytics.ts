@@ -17,6 +17,38 @@
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void
+    dataLayer?: unknown[]
+  }
+}
+
+const GA_ID = 'G-GDTPQTCHB5'
+
+/**
+ * Load GA after the app is up instead of competing with first paint.
+ * The dataLayer stub queues anything tracked before the script arrives.
+ */
+export function initAnalytics(): void {
+  if (import.meta.env.DEV) return
+  window.dataLayer = window.dataLayer || []
+  window.gtag = function gtag() {
+    // gtag.js requires the real `arguments` object on the dataLayer — a
+    // plain array is silently ignored.
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments)
+  }
+  window.gtag('js', new Date())
+  window.gtag('config', GA_ID)
+
+  const inject = () => {
+    const s = document.createElement('script')
+    s.async = true
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
+    document.head.appendChild(s)
+  }
+  if (document.readyState === 'complete') {
+    setTimeout(inject, 1500)
+  } else {
+    window.addEventListener('load', () => setTimeout(inject, 1500), { once: true })
   }
 }
 
