@@ -23,7 +23,7 @@ export function GameTile({ to, emoji, title, subtitle, done, points }: Props) {
           ✓ {points} pts
         </span>
       ) : (
-        <span className="mt-1 rounded-full bg-turmeric px-4 py-1 text-base font-semibold text-paper">
+        <span className="mt-1 rounded-full bg-turmeric-deep px-4 py-1 text-base font-semibold text-paper">
           Play
         </span>
       )}

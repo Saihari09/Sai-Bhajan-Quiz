@@ -27,7 +27,7 @@ export function NextGameBar({ today, current }: Props) {
       {next ? (
         <Link
           to={`/play/${next}${search}`}
-          className="flex min-h-14 flex-1 items-center justify-between rounded-2xl bg-turmeric px-5 py-3 text-paper shadow"
+          className="flex min-h-14 flex-1 items-center justify-between rounded-2xl bg-turmeric-deep px-5 py-3 text-paper shadow"
         >
           <span className="text-lg font-semibold">
             Next: {GAME_META[next].emoji} {GAME_META[next].title}

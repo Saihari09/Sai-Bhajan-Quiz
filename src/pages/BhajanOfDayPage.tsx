@@ -23,7 +23,7 @@ export function BhajanOfDayPage() {
         <p className="text-xl text-ink">
           Today's bhajan is the answer to <b>Guess the Bhajan</b>. Play it first for the full joy!
         </p>
-        <Link to="/play/heardle" className="min-h-12 rounded-full bg-turmeric px-6 py-3 text-lg font-semibold text-paper">
+        <Link to="/play/heardle" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-3 text-lg font-semibold text-paper">
           Play Guess the Bhajan 🎵
         </Link>
         <button onClick={() => setSpoilerOk(true)} className="min-h-12 text-lg text-ink-soft underline">
@@ -73,7 +73,7 @@ function BhajanDetail({
           }
         }}
         disabled={!isLoaded}
-        className="mx-auto min-h-14 rounded-full bg-turmeric px-8 py-3.5 text-xl font-semibold text-paper disabled:opacity-50"
+        className="mx-auto min-h-14 rounded-full bg-turmeric-deep px-8 py-3.5 text-xl font-semibold text-paper disabled:opacity-50"
       >
         {playingStage ? '⏸ Pause' : '▶ Play & sing along'}
       </button>
@@ -83,7 +83,11 @@ function BhajanDetail({
         {translitLines.map((line, i) => (
           <div key={i} className="mb-3">
             <p className="text-xl font-semibold leading-snug text-ink">{line}</p>
-            {originalLines[i] && <p className="text-lg leading-snug text-ink-soft">{originalLines[i]}</p>}
+            {originalLines[i] && (
+              <p lang="hi" className="text-lg leading-snug text-ink-soft">
+                {originalLines[i]}
+              </p>
+            )}
           </div>
         ))}
       </div>

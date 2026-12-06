@@ -179,7 +179,7 @@ export function LeaderboardPage() {
       <div className="flex flex-col items-center gap-4 px-6 py-12 text-center">
         <span className="text-4xl">🪔</span>
         <p className="text-xl text-ink">Play at least one game today, then come see how the satsang is singing!</p>
-        <Link to="/" className="min-h-12 rounded-full bg-turmeric px-6 py-3 text-lg font-semibold text-paper">
+        <Link to="/" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-3 text-lg font-semibold text-paper">
           Today's games
         </Link>
       </div>
@@ -217,7 +217,7 @@ export function LeaderboardPage() {
               setDisplayName(nameDraft.trim())
               void flushScores().then(refresh)
             }}
-            className="min-h-12 rounded-2xl bg-turmeric px-4 text-lg font-semibold text-paper"
+            className="min-h-12 rounded-2xl bg-turmeric-deep px-4 text-lg font-semibold text-paper"
           >
             Save
           </button>
@@ -237,7 +237,7 @@ export function LeaderboardPage() {
             key={t}
             onClick={() => setTab(t)}
             className={`min-h-12 flex-1 rounded-2xl border-2 px-2 text-base font-semibold ${
-              tab === t ? 'border-turmeric bg-turmeric text-paper' : 'border-line bg-paper text-ink'
+              tab === t ? 'border-turmeric bg-turmeric-deep text-paper' : 'border-line bg-paper text-ink'
             }`}
           >
             {label}
@@ -266,7 +266,7 @@ export function LeaderboardPage() {
               placeholder="New group name"
               className="min-h-12 flex-1 rounded-2xl border-2 border-line bg-ivory px-4 text-lg focus:border-turmeric focus:outline-none"
             />
-            <button onClick={doCreate} className="min-h-12 rounded-2xl bg-turmeric px-4 text-lg font-semibold text-paper">
+            <button onClick={doCreate} className="min-h-12 rounded-2xl bg-turmeric-deep px-4 text-lg font-semibold text-paper">
               Create
             </button>
           </div>
@@ -293,7 +293,7 @@ export function LeaderboardPage() {
                     key={g.id}
                     onClick={() => setActiveGroup(g)}
                     className={`whitespace-nowrap rounded-full border px-3 py-1 text-base ${
-                      activeGroup.id === g.id ? 'border-turmeric bg-turmeric text-paper' : 'border-line text-ink'
+                      activeGroup.id === g.id ? 'border-turmeric bg-turmeric-deep text-paper' : 'border-line text-ink'
                     }`}
                   >
                     {g.name}

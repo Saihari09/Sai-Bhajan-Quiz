@@ -1,14 +1,24 @@
+import { useEffect } from 'react'
 import { useSettingsStore, type TextScale } from '../../store/settingsStore'
 
 const SCALE_LABELS: { value: TextScale; label: string }[] = [
   { value: 0, label: 'A' },
   { value: 1, label: 'A+' },
   { value: 2, label: 'A++' },
+  { value: 3, label: 'A+++' },
 ]
 
 export function SettingsSheet({ onClose }: { onClose: () => void }) {
   const { textScale, setTextScale, soundOn, setSoundOn, displayName, setDisplayName } =
     useSettingsStore()
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
 
   return (
     <div className="fixed inset-0 z-50 bg-ink/40" onClick={onClose}>
@@ -22,7 +32,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
         <h2 className="font-display text-2xl text-maroon">Settings</h2>
 
         <label className="mt-5 block text-lg text-ink" htmlFor="display-name">
-          Your name (for leaderboards, coming soon)
+          Your name (shown on the satsang leaderboard)
         </label>
         <input
           id="display-name"
@@ -42,7 +52,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
               onClick={() => setTextScale(s.value)}
               className={`min-h-12 flex-1 rounded-2xl border-2 px-4 py-2.5 text-lg font-semibold ${
                 textScale === s.value
-                  ? 'border-turmeric bg-turmeric text-paper'
+                  ? 'border-turmeric bg-turmeric-deep text-paper'
                   : 'border-line bg-ivory text-ink'
               }`}
               aria-pressed={textScale === s.value}

@@ -231,11 +231,11 @@ function OneSearchGame({
                   isFound
                     ? 'bg-leaf text-paper'
                     : inTrail
-                      ? 'bg-turmeric/70 text-paper'
+                      ? 'bg-turmeric-deep/70 text-paper'
                       : isAnchor
-                        ? 'bg-turmeric text-paper'
+                        ? 'bg-turmeric-deep text-paper'
                         : isHint
-                          ? 'bg-gold text-paper animate-pulse'
+                          ? 'bg-gold text-ink animate-pulse'
                           : 'bg-ivory text-ink'
                 }`}
                 role="gridcell"

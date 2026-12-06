@@ -154,7 +154,7 @@ function AntakshariGame({
           </p>
         ))}
         <p className="text-xl font-semibold text-turmeric-deep">{points} points</p>
-        <Link to="/" className="min-h-12 rounded-full bg-turmeric px-6 py-3 text-lg font-semibold text-paper">
+        <Link to="/" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-3 text-lg font-semibold text-paper">
           Back to the hub
         </Link>
       </div>
@@ -217,7 +217,7 @@ function AntakshariGame({
               <div key={i} className="flex items-center justify-between gap-2">
                 <button
                   onClick={() => playOpening(c.b)}
-                  className="min-h-12 flex-1 rounded-full bg-turmeric px-4 py-2.5 text-lg font-semibold text-paper"
+                  className="min-h-12 flex-1 rounded-full bg-turmeric-deep px-4 py-2.5 text-lg font-semibold text-paper"
                 >
                   ▶ Melody {i + 1}
                 </button>

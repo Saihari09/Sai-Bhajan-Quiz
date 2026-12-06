@@ -1,9 +1,9 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 
-export type TextScale = 0 | 1 | 2 // A / A+ / A++
+export type TextScale = 0 | 1 | 2 | 3 // A / A+ / A++ / A+++
 
-const SCALE_PERCENT: Record<TextScale, number> = { 0: 100, 1: 115, 2: 130 }
+const SCALE_PERCENT: Record<TextScale, number> = { 0: 100, 1: 115, 2: 130, 3: 150 }
 
 interface SettingsState {
   textScale: TextScale
@@ -30,7 +30,7 @@ export const useSettingsStore = create<SettingsState>()(
         applyTextScale(textScale)
       },
       cycleTextScale: () => {
-        const next = ((get().textScale + 1) % 3) as TextScale
+        const next = ((get().textScale + 1) % 4) as TextScale
         get().setTextScale(next)
       },
       setSoundOn: (soundOn) => set({ soundOn }),

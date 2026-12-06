@@ -112,7 +112,7 @@ function HeardleGame({
         <button
           onClick={() => play('full')}
           disabled={!isLoaded}
-          className="min-h-14 rounded-full bg-turmeric px-8 py-3.5 text-xl font-semibold text-paper disabled:opacity-50"
+          className="min-h-14 rounded-full bg-turmeric-deep px-8 py-3.5 text-xl font-semibold text-paper disabled:opacity-50"
         >
           {playingStage ? '🎵 Playing…' : '▶ Play the melody'}
         </button>
@@ -146,7 +146,7 @@ function HeardleGame({
             disabled={!isLoaded}
             className={`min-h-11 rounded-full px-3.5 py-1 text-base font-semibold disabled:opacity-50 ${
               i === stage
-                ? 'bg-turmeric text-paper'
+                ? 'bg-turmeric-deep text-paper'
                 : i < stage
                   ? 'bg-line text-ink-soft line-through'
                   : 'border-2 border-turmeric bg-ivory text-turmeric-deep'
@@ -161,7 +161,7 @@ function HeardleGame({
       <button
         onClick={() => play(STAGES[stage].sprite)}
         disabled={!isLoaded}
-        className="mx-auto min-h-16 rounded-full bg-turmeric px-10 py-4 text-2xl font-semibold text-paper shadow disabled:opacity-50"
+        className="mx-auto min-h-16 rounded-full bg-turmeric-deep px-10 py-4 text-2xl font-semibold text-paper shadow disabled:opacity-50"
       >
         {playingStage ? '🎵 Listening…' : `▶ Play ${STAGES[stage].seconds}s clip`}
       </button>

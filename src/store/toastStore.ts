@@ -13,7 +13,9 @@ export const useToastStore = create<ToastState>((set) => ({
   show: (message) => {
     clearTimeout(timer)
     set({ message })
-    timer = setTimeout(() => set({ message: null }), 3500)
+    // Longer messages stay longer — 3.5s was too brief for a full hint line.
+    const ms = message.length > 45 ? 5500 : 3500
+    timer = setTimeout(() => set({ message: null }), ms)
   },
   clear: () => {
     clearTimeout(timer)

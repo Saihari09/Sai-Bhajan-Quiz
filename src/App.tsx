@@ -56,7 +56,7 @@ function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="flex min-h-svh flex-col">
-        <header className="sticky top-0 z-40 border-b border-line bg-paper px-4 py-2.5">
+        <header className="safe-top-pad sticky top-0 z-40 border-b border-line bg-paper px-4 pb-2.5">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-2">
               <span className="text-2xl" aria-hidden>🪔</span>

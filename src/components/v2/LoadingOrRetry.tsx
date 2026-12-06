@@ -29,7 +29,7 @@ export function LoadingOrRetry({ error, retry, label }: Props) {
         </p>
         <button
           onClick={retry}
-          className="mt-1 min-h-12 rounded-full bg-turmeric px-8 py-3 text-lg font-semibold text-paper"
+          className="mt-1 min-h-12 rounded-full bg-turmeric-deep px-8 py-3 text-lg font-semibold text-paper"
         >
           Try again 🙏
         </button>

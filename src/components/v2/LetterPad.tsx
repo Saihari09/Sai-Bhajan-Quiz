@@ -21,7 +21,7 @@ export function LetterPad({ onLetter, onBackspace, onHint, hintLabel }: Props) {
             <button
               key={ch}
               onClick={() => onLetter(ch)}
-              className="min-h-11 flex-1 max-w-12 rounded-lg border border-line bg-paper text-lg font-bold text-ink active:bg-turmeric active:text-paper"
+              className="min-h-11 flex-1 max-w-12 rounded-lg border border-line bg-paper text-lg font-bold text-ink active:bg-turmeric-deep active:text-paper"
               aria-label={`Letter ${ch}`}
             >
               {ch}

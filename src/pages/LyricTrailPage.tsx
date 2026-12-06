@@ -140,9 +140,9 @@ function LyricTrailGame({
                 onClick={() => tapCell(r, c)}
                 className={`aspect-square min-w-0 rounded-lg text-xl font-bold leading-none transition-colors ${
                   traced
-                    ? 'bg-turmeric text-paper'
+                    ? 'bg-turmeric-deep text-paper'
                     : isFlash
-                      ? 'bg-gold text-paper'
+                      ? 'bg-gold text-ink'
                       : isStart
                         ? 'bg-ivory text-ink ring-4 ring-gold animate-pulse'
                         : 'bg-ivory text-ink active:bg-line'
@@ -173,7 +173,7 @@ function LyricTrailGame({
             >
               Full lyrics 🎶
             </Link>
-            <Link to="/" className="min-h-12 rounded-full bg-turmeric px-6 py-2.5 text-lg font-semibold text-paper">
+            <Link to="/" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-2.5 text-lg font-semibold text-paper">
               Back to the hub
             </Link>
           </div>

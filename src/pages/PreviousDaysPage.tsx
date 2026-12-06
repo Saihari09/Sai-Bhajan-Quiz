@@ -92,7 +92,7 @@ export function PreviousDaysPage() {
               return (
                 <span
                   key={dateStr}
-                  className="grid aspect-square min-w-0 place-items-center rounded-xl text-lg text-line"
+                  className="grid aspect-square min-w-0 place-items-center rounded-xl text-lg text-ink-soft opacity-60"
                 >
                   {format(d, 'd')}
                 </span>
@@ -113,7 +113,7 @@ export function PreviousDaysPage() {
               >
                 {complete ? '🌸' : format(d, 'd')}
                 {!complete && doneCount > 0 && (
-                  <span className="absolute bottom-0.5 text-[0.55rem] text-turmeric-deep">
+                  <span className="absolute bottom-0.5 text-[0.7rem] text-turmeric-deep">
                     {'•'.repeat(doneCount)}
                   </span>
                 )}

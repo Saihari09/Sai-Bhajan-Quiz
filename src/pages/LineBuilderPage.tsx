@@ -163,7 +163,7 @@ function LineBuilderGame({
               <span
                 key={i}
                 className={`rounded-lg border-2 border-dashed px-2.5 py-1 text-xl ${
-                  i === placedCount ? 'border-turmeric text-turmeric' : 'border-line text-line'
+                  i === placedCount ? 'border-turmeric-deep text-turmeric-deep' : 'border-line text-ink-soft'
                 }`}
               >
                 {'·'.repeat(Math.max(word.length, 2))}

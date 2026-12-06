@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const RULES: { emoji: string; title: string; rule: string }[] = [
@@ -19,6 +20,15 @@ interface Props {
  * and any time after from the ❓ button in the header.
  */
 export function HowToPlay({ open, isWelcome, onClose }: Props) {
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
   return (
     <AnimatePresence>
       {open && (
@@ -84,7 +94,7 @@ export function HowToPlay({ open, isWelcome, onClose }: Props) {
 
             <button
               onClick={onClose}
-              className="mt-5 min-h-12 w-full rounded-full bg-turmeric py-3 text-lg font-semibold text-paper"
+              className="mt-5 min-h-12 w-full rounded-full bg-turmeric-deep py-3 text-lg font-semibold text-paper"
             >
               {isWelcome ? "Let's sing! 🎶" : 'Got it 🙏'}
             </button>

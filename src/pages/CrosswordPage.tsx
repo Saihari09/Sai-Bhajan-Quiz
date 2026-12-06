@@ -206,7 +206,7 @@ function CrosswordGame({
                   shake === key
                     ? 'animate-pulse border-maroon bg-maroon/20 text-maroon'
                     : key === cursorKey && !done
-                      ? 'border-turmeric bg-turmeric text-paper'
+                      ? 'border-turmeric bg-turmeric-deep text-paper'
                       : inWord && !done
                         ? 'border-turmeric bg-turmeric/15 text-ink'
                         : isFilled
@@ -217,10 +217,10 @@ function CrosswordGame({
                 aria-label={`Row ${r + 1} column ${c + 1}${isFilled ? `, ${sol}` : ', empty'}`}
               >
                 {num && (
-                  <span className="absolute left-0.5 top-0 text-[0.55rem] font-normal text-ink-soft">{num}</span>
+                  <span className="absolute left-0.5 top-0 text-[0.7rem] font-normal text-ink-soft">{num}</span>
                 )}
                 {key === cursorKey && !done && (
-                  <span className="absolute bottom-0 right-0.5 text-[0.6rem]" aria-hidden>
+                  <span className="absolute bottom-0 right-0.5 text-[0.75rem]" aria-hidden>
                     {entry.dir === 'A' ? '→' : '↓'}
                   </span>
                 )}
@@ -265,15 +265,16 @@ function CrosswordGame({
                   const c = entryCells(e).findIndex((cc) => !filled.has(`${cc.row},${cc.col}`))
                   setCursor(c >= 0 ? c : 0)
                 }}
-                className={`min-h-10 rounded-full border px-3 py-1 text-base ${
+                className={`min-h-10 rounded-full border px-3 py-1 text-lg ${
                   isSolved(e)
                     ? 'border-leaf bg-leaf/10 text-leaf'
                     : i === selectedIdx
-                      ? 'border-turmeric bg-turmeric text-paper'
+                      ? 'border-turmeric bg-turmeric-deep text-paper'
                       : 'border-line bg-paper text-ink'
                 }`}
+                aria-label={`${e.number} ${e.dir === 'A' ? 'Across' : 'Down'}${isSolved(e) ? ', solved' : ''}`}
               >
-                {e.number}{e.dir} {isSolved(e) ? '✓' : ''}
+                {e.number}{e.dir === 'A' ? '→' : '↓'} {isSolved(e) ? '✓' : ''}
               </button>
             ))}
           </div>
