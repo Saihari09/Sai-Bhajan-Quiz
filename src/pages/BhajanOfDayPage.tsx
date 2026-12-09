@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
 import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
 import { useClip } from '../hooks/useClip'
 import { DEITY_OPTIONS } from '../types/bhajan'
+import { DayLink } from '../components/v2/DayLink'
 
 export function BhajanOfDayPage() {
   const { bundle, today, error, retry } = useDailyBundle()
@@ -23,9 +23,9 @@ export function BhajanOfDayPage() {
         <p className="text-xl text-ink">
           Today's bhajan is the answer to <b>Guess the Bhajan</b>. Play it first for the full joy!
         </p>
-        <Link to="/play/heardle" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-3 text-lg font-semibold text-paper">
+        <DayLink to="/play/heardle" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-3 text-lg font-semibold text-paper">
           Play Guess the Bhajan 🎵
-        </Link>
+        </DayLink>
         <button onClick={() => setSpoilerOk(true)} className="min-h-12 text-lg text-ink-soft underline">
           Show me anyway
         </button>
@@ -106,9 +106,9 @@ function BhajanDetail({
         Listen to the sung version on Sai Rhythms 🎧
       </a>
 
-      <Link to="/" className="text-center text-lg text-ink-soft underline">
+      <DayLink to="/" className="text-center text-lg text-ink-soft underline">
         Back to today's games
-      </Link>
+      </DayLink>
     </div>
   )
 }

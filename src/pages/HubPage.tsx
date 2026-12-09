@@ -21,6 +21,7 @@ import { LampsRow } from '../components/v2/LampsRow'
 import { GameTile } from '../components/v2/GameTile'
 import { trackEvent } from '../lib/analytics'
 import { GAME_META } from '../lib/daily'
+import { DayLink } from '../components/v2/DayLink'
 
 export function HubPage() {
   const { bundle, today, error, retry } = useDailyBundle()
@@ -233,16 +234,16 @@ export function HubPage() {
 
       {/* Bhajan of the day */}
       {heardleDone ? (
-        <Link to="/bhajan" className="rounded-2xl border-2 border-gold bg-paper px-5 py-4 block">
+        <DayLink to="/bhajan" className="rounded-2xl border-2 border-gold bg-paper px-5 py-4 block">
           <p className="text-base uppercase tracking-wide text-ink-soft">Bhajan of the day</p>
           <p className="font-display text-2xl text-maroon">{bundle.bhajan.title}</p>
           <p className="mt-1 text-lg text-turmeric-deep">Listen & sing along →</p>
-        </Link>
+        </DayLink>
       ) : (
-        <Link to="/play/heardle" className="rounded-2xl border border-line bg-ivory px-5 py-4 block">
+        <DayLink to="/play/heardle" className="rounded-2xl border border-line bg-ivory px-5 py-4 block">
           <p className="text-base uppercase tracking-wide text-ink-soft">Bhajan of the day</p>
           <p className="text-lg text-ink-soft">🔒 Revealed once you guess it — play the melody game first</p>
-        </Link>
+        </DayLink>
       )}
 
       <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} />

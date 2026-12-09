@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
 import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
@@ -11,6 +10,7 @@ import { NextGameBar } from '../components/v2/NextGameBar'
 import { useGameTimer } from '../hooks/useGameTimer'
 import { formatSeconds } from '../lib/dateUtils'
 import { trackEvent } from '../lib/analytics'
+import { DayLink } from '../components/v2/DayLink'
 
 const HINT_COST = 10
 const WRONG_COST = 5 // guessing blindly shouldn't score like singing it right
@@ -134,9 +134,9 @@ function LineBuilderGame({
           {points} points
           {savedResult?.seconds != null && ` · ⏱ ${formatSeconds(savedResult.seconds)}`}
         </p>
-        <Link to="/bhajan" className="min-h-12 rounded-full border-2 border-gold bg-paper px-5 py-2.5 text-lg font-semibold text-turmeric-deep">
+        <DayLink to="/bhajan" className="min-h-12 rounded-full border-2 border-gold bg-paper px-5 py-2.5 text-lg font-semibold text-turmeric-deep">
           Sing the whole bhajan 🎶
-        </Link>
+        </DayLink>
         </div>
       </div>
     )

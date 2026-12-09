@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
 import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
@@ -8,6 +7,7 @@ import { useToastStore } from '../store/toastStore'
 import { useClip } from '../hooks/useClip'
 import { generateLyricTrail } from '../lib/lyrictrail'
 import { trackEvent } from '../lib/analytics'
+import { DayLink } from '../components/v2/DayLink'
 
 const BASE_POINTS = 100
 const HINT_COST = 10
@@ -167,15 +167,15 @@ function LyricTrailGame({
             {savedResult?.points ?? Math.max(BASE_POINTS - hints * HINT_COST, FLOOR)} points — now sing it!
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-3">
-            <Link
+            <DayLink
               to="/bhajan"
               className="min-h-12 rounded-full border-2 border-gold bg-paper px-5 py-2.5 text-lg font-semibold text-turmeric-deep"
             >
               Full lyrics 🎶
-            </Link>
-            <Link to="/" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-2.5 text-lg font-semibold text-paper">
+            </DayLink>
+            <DayLink to="/" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-2.5 text-lg font-semibold text-paper">
               Back to the hub
-            </Link>
+            </DayLink>
           </div>
         </div>
       ) : (

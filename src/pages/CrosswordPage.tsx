@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
 import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
@@ -12,6 +11,7 @@ import { useGameTimer } from '../hooks/useGameTimer'
 import { formatSeconds } from '../lib/dateUtils'
 import { buildAnswerBank, generateCrossword, entryCells, type PlacedEntry } from '../lib/crossword'
 import { trackEvent } from '../lib/analytics'
+import { DayLink } from '../components/v2/DayLink'
 
 const LETTER_HINT = 5
 const WORD_HINT = 15
@@ -240,9 +240,9 @@ function CrosswordGame({
               Crossword complete — {points} points!
               {savedResult?.seconds != null && ` ⏱ ${formatSeconds(savedResult.seconds)}`}
             </p>
-            <Link to="/bhajan" className="mt-3 inline-block min-h-12 rounded-full border-2 border-gold bg-paper px-5 py-2.5 text-lg font-semibold text-turmeric-deep">
+            <DayLink to="/bhajan" className="mt-3 inline-block min-h-12 rounded-full border-2 border-gold bg-paper px-5 py-2.5 text-lg font-semibold text-turmeric-deep">
               Sing today's bhajan 🎶
-            </Link>
+            </DayLink>
           </div>
         </>
       ) : (

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
 import { Howl } from 'howler'
 import { useDailyBundle } from '../hooks/useDailyBundle'
 import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
@@ -10,6 +9,7 @@ import { seedPrompt, nextSyllable, answersFor, startSyllableOf } from '../lib/an
 import { pickSeeded, seededRng, shuffleSeeded } from '../lib/seeded'
 import { trackEvent } from '../lib/analytics'
 import type { Bhajan } from '../types/bhajan'
+import { DayLink } from '../components/v2/DayLink'
 
 const TOTAL_LINKS = 3
 const LINK_POINTS = 34
@@ -154,9 +154,9 @@ function AntakshariGame({
           </p>
         ))}
         <p className="text-xl font-semibold text-turmeric-deep">{points} points</p>
-        <Link to="/" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-3 text-lg font-semibold text-paper">
+        <DayLink to="/" className="min-h-12 rounded-full bg-turmeric-deep px-6 py-3 text-lg font-semibold text-paper">
           Back to the hub
-        </Link>
+        </DayLink>
       </div>
     )
   }

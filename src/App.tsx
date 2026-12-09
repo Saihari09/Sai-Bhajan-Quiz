@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, Link } from 'react-router'
+import { BrowserRouter, Routes, Route } from 'react-router'
 import { HubPage } from './pages/HubPage'
 import { startScoreSync } from './lib/scoreSync'
 import { InstallBanner } from './components/InstallBanner'
+import { DayLink } from './components/v2/DayLink'
 import { SettingsSheet } from './components/v2/SettingsSheet'
 import { HowToPlay } from './components/v2/HowToPlay'
 import { Toast } from './components/v2/Toast'
@@ -64,10 +65,10 @@ function App() {
       <div className="flex min-h-svh flex-col">
         <header className="safe-top-pad sticky top-0 z-40 border-b border-line bg-paper px-4 pb-2.5">
           <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2">
+            <DayLink to="/" className="flex items-center gap-2">
               <span className="text-2xl" aria-hidden>🪔</span>
               <h1 className="font-display text-2xl text-maroon">Bhajan Bodh</h1>
-            </Link>
+            </DayLink>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => setRulesOpen(true)}

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useDailyBundle } from '../hooks/useDailyBundle'
 import { LoadingOrRetry } from '../components/v2/LoadingOrRetry'
 import { useProgressStore } from '../store/progressStore'
@@ -14,6 +13,7 @@ import { normalize } from '../lib/textNorm'
 import { DEITY_OPTIONS } from '../types/bhajan'
 import { trackEvent } from '../lib/analytics'
 import type { Bhajan } from '../types/bhajan'
+import { DayLink } from '../components/v2/DayLink'
 
 // Tester feedback: 2s was too hard on instrumentals — 5/10/13 is kinder.
 const STAGES: { sprite: ClipStage; seconds: number; points: number }[] = [
@@ -116,12 +116,12 @@ function HeardleGame({
         >
           {playingStage ? '🎵 Playing…' : '▶ Play the melody'}
         </button>
-        <Link
+        <DayLink
           to="/bhajan"
           className="min-h-12 rounded-full border-2 border-gold bg-paper px-6 py-3 text-lg font-semibold text-turmeric-deep"
         >
           Sing along with the lyrics 🎶
-        </Link>
+        </DayLink>
         </div>
       </div>
     )
